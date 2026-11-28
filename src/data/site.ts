@@ -47,8 +47,11 @@ export type Site = {
   areas: string[];
   hours: OpeningHours[];
   trust: string[];
-  // POST target for the quote form. Empty sends the request through the visitor's mail app instead.
+  // POST target for the quote form, e.g. https://forms.lumiq.ca/<siteId>. Empty sends the request through the visitor's
+  // mail app instead.
   formEndpoint: string;
+  // Cloudflare Turnstile site key the form shows when formEndpoint is set; the endpoint verifies the token. Empty shows none.
+  turnstileSiteKey: string;
   social: { label: string; href: string }[];
   nav: { label: string; href: string }[];
   serviceGroups: ServiceGroup[];
@@ -107,7 +110,8 @@ export const site: Site = {
     "Schools, restaurants and offices",
     "Free quotes"
   ],
-  "formEndpoint": "",
+  "formEndpoint": "https://forms.lumiq.ca/intext",
+  "turnstileSiteKey": "0x4AAAAAAGXj9Fczl-vhUMN5",
   "social": [],
   "nav": [
     {
