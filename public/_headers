@@ -1,0 +1,12 @@
+# Security headers for every page on Cloudflare Pages.
+# script-src keeps 'unsafe-inline' because Astro inlines small module scripts and the island loader, and the
+# ClientRouter cannot run under Astro's hashed CSP. Cloudflare Web Analytics is allowed so it works when enabled.
+# If site.formEndpoint is set, its https origin is already covered by form-action https:.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self' https:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
