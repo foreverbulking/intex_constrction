@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={`Page not found | ${site.name}`}>
+  <PageHero title="This page is not here." lead="The link may be old or mistyped.">
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+      <a href="/" class="btn btn-primary min-h-14 px-8 text-base">Back to home</a>
+      <a href="/contact" class="btn btn-ghost-light min-h-14 px-7 text-base">Get a free quote</a>
+    </div>
+  </PageHero>
+</BaseLayout>

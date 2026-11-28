@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/sections/PageHero.astro";
+import ProjectGrid from "../components/sections/ProjectGrid.astro";
+import CTABand from "../components/sections/CTABand.astro";
+import { content } from "../data/content";
+import { projects } from "../lib/projects";
+---
+
+<BaseLayout title={content.portfolio.meta.title} description={content.portfolio.meta.description}>
+  <PageHero title={content.portfolio.hero.title} lead={content.portfolio.hero.lead} />
+  <section class="py-16 sm:py-24">
+    <div class="container-site">
+      <h2 class="sr-only">All projects</h2>
+      <ProjectGrid projects={projects} priority />
+    </div>
+  </section>
+  <CTABand title={content.portfolio.ctaTitle} />
+</BaseLayout>

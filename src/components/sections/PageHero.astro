@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  lead?: string;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<section class="bg-brand-dark text-white">
+  <div class="container-site py-14 sm:py-20">
+    <slot name="before" />
+    <h1 class="rise max-w-4xl text-4xl leading-[1.05] sm:text-6xl">{title}</h1>
+    {lead && <p class="rise mt-5 max-w-2xl text-lg leading-relaxed text-white/75 [animation-delay:80ms]">{lead}</p>}
+    <slot />
+    <span class="wire mt-10 w-24 text-accent-2/70" aria-hidden="true"></span>
+  </div>
+</section>

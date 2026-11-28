@@ -1,0 +1,47 @@
+---
+import { Mail, MapPin, Phone } from "lucide-react";
+import { hoursText, site } from "../../data/site";
+---
+
+<section class="py-20 sm:py-28">
+  <div class="container-site grid gap-12 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <h2 class="text-4xl leading-tight text-brand sm:text-5xl">Based in {site.city}. Working across the region.</h2>
+      <ul class="mt-8 flex flex-wrap gap-2.5">
+        {
+          site.areas.map((area) => (
+            <li class="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-medium text-brand ring-1 ring-line">
+              <MapPin size={16} aria-hidden="true" className="text-accent" />
+              {area}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-6 max-w-md leading-relaxed text-ink-soft">Outside these areas? Call and ask.</p>
+    </div>
+
+    <div class="self-start rounded-3xl bg-white p-8 ring-1 ring-line sm:p-10">
+      <h3 class="text-xl font-semibold text-brand">Hours</h3>
+      <dl class="mt-4 divide-y divide-line tabular-nums">
+        {
+          site.hours.map((h) => (
+            <div class="flex justify-between py-3">
+              <dt>{h.label}</dt>
+              <dd class="font-medium text-brand">{hoursText(h)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="mt-8 space-y-3">
+        <a href={`tel:${site.phone.tel}`} class="flex items-center gap-3 text-2xl font-semibold text-brand tabular-nums hover:text-accent">
+          <Phone size={22} aria-hidden="true" />
+          {site.phone.display}
+        </a>
+        <a href={`mailto:${site.email}`} class="flex items-center gap-3 break-all text-ink-soft hover:text-brand hover:underline">
+          <Mail size={18} aria-hidden="true" className="shrink-0" />
+          {site.email}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,43 +1,16 @@
-# Astro Starter Kit: Minimal
+# Intext Construction Ltd.
+
+Static marketing site for Intext Construction Ltd. (Winnipeg, MB), built on the Lumiq trade-site engine (Astro 6, Tailwind 4, self-hosted Geist font, one React island for the quote form).
 
 ```sh
-pnpm create astro@latest -- --template minimal
+npm ci
+npm run dev      # http://localhost:4321
+npm run build    # static output in dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Where things live:
+- `src/data/site.ts`: business facts (phone, email, address, hours, service areas, service groups).
+- `src/data/content.ts`: all page headlines, copy, process steps and section photo file names.
+- `src/data/projects.json`: completed Manitoba projects and accurate per-photo alt descriptions.
+- `src/assets/`: optimized photos (`hero.jpg`, `about.jpg`, `logo.png`, `logo-white.png`, `services/`, `projects/`).
+- `src/styles/global.css`: brand colour tokens (`brand`, `brand-dark`, `accent`, `accent-hover`, `accent-2`) in `@theme`.

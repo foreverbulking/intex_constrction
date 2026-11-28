@@ -1,0 +1,114 @@
+---
+import { Image } from "astro:assets";
+import { ArrowLeft } from "lucide-react";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectGrid from "../../components/sections/ProjectGrid.astro";
+import CTABand from "../../components/sections/CTABand.astro";
+import { site } from "../../data/site";
+import { projectAlt, projectDates, projectImage, projectSlug, projects, type Project } from "../../lib/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: projectSlug(project) }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const slug = projectSlug(project);
+const lines = project.scope.split("\n").map((line) => line.trim()).filter(Boolean);
+const intro = lines.filter((line) => !line.startsWith("-"));
+const bullets = lines.filter((line) => line.startsWith("-")).map((line) => line.replace(/^-\s*/, ""));
+// Sources narrower than 640px would be upscaled in the gallery, so they are left out
+const thumb = projectImage(project.thumbnail);
+const heroWidths = thumb.width >= 1024 ? [640, 1024] : [640, thumb.width];
+const gallery = project.images.filter((file) => file !== project.thumbnail && projectImage(file).width >= 640);
+const dates = projectDates(project);
+const more = projects.filter((p) => p !== project).slice(0, 3);
+---
+
+<BaseLayout title={`${project.locationName}: ${project.projectName} | ${site.name}`} description={project.shortDescription}>
+  <section class="bg-brand-dark pb-40 text-white sm:pb-56">
+    <div class="container-site pt-10 sm:pt-14">
+      <a href="/portfolio" class="inline-flex items-center gap-2 text-white/70 hover:text-white">
+        <ArrowLeft size={16} aria-hidden="true" /> All projects
+      </a>
+      <h1 class="mt-8 max-w-4xl text-4xl leading-[1.05] sm:text-6xl">{project.locationName}</h1>
+      <p class="mt-3 max-w-3xl text-xl text-white/80 sm:text-2xl">{project.projectName}</p>
+    </div>
+  </section>
+
+  <div class="container-site -mt-32 sm:-mt-48">
+    <Image
+      src={thumb}
+      alt={projectAlt(project, project.thumbnail)}
+      widths={heroWidths} quality={70}
+      sizes="(min-width: 1024px) 64rem, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      transition:name={`project-${slug}`}
+      class="mx-auto aspect-[3/2] w-full max-w-4xl rounded-3xl object-cover shadow-[0_30px_60px_-30px_rgb(0_0_0/0.5)]"
+    />
+  </div>
+
+  <section class="py-16 sm:py-20">
+    <div class="container-site grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20">
+      <div class="max-w-[68ch]">
+        <p class="text-xl leading-relaxed text-brand">{project.shortDescription}</p>
+        {intro.map((line) => <p class="mt-6 text-lg leading-relaxed text-ink-soft">{line}</p>)}
+        {
+          bullets.length > 0 && (
+            <ul class="mt-6 space-y-3 text-lg leading-relaxed text-ink-soft">
+              {bullets.map((item) => (
+                <li class="flex gap-4">
+                  <span class="mt-[0.7em] h-px w-4 shrink-0 bg-accent" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {
+          gallery.length > 0 && (
+            <div class:list={["mt-10 grid gap-4", gallery.length > 1 && "grid-cols-2"]}>
+              {gallery.map((file) => (
+                <Image src={projectImage(file)} alt={projectAlt(project, file)} widths={[320, 640]} quality={70} sizes={gallery.length > 1 ? "(min-width: 1024px) 22rem, 50vw" : "(min-width: 1024px) 44rem, 100vw"} class="w-full rounded-2xl object-cover" />
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      <aside class="lg:sticky lg:top-28 lg:self-start">
+        <dl class="divide-y divide-line border-y border-line">
+          <div class="py-4">
+            <dt class="text-sm text-ink-soft">Location</dt>
+            <dd class="mt-1 font-medium text-brand">{project.address}</dd>
+          </div>
+          {
+            dates && (
+              <div class="py-4">
+                <dt class="text-sm text-ink-soft">Dates</dt>
+                <dd class="mt-1 font-medium text-brand">{dates}</dd>
+              </div>
+            )
+          }
+          <div class="py-4">
+            <dt class="text-sm text-ink-soft">Sector</dt>
+            <dd class="mt-1 font-medium text-brand">{project.category}</dd>
+          </div>
+        </dl>
+        <a href="/contact" class="btn btn-primary mt-8 w-full">Start a similar project</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-t border-line py-16 sm:py-24">
+    <div class="container-site">
+      <h2 class="mb-10 text-3xl text-brand sm:text-4xl">More projects</h2>
+      <ProjectGrid projects={more} />
+    </div>
+  </section>
+  <CTABand />
+</BaseLayout>

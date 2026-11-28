@@ -1,0 +1,90 @@
+[
+  {
+    "locationName": "École MacNeill",
+    "projectName": "Interior renovation",
+    "address": "Manitoba",
+    "scope": "Interior renovation covering flooring, walls, ceilings, doors, washrooms and administration spaces:\n- Grey speckled sheet flooring and cove base across reception, offices, corridor and washroom\n- Wall and ceiling renovation with acoustic ceiling grids and lighting\n- Reception desk, wood millwork cabinetry and administration office refresh\n- Washroom renovation with new partitions, vanity counter, sinks and mirrors\n- Interior corridor wood doors, dark steel frames, sidelight glazing and entry vestibule refresh",
+    "shortDescription": "Flooring, wall, ceiling, washroom and administration office renovation across the school.",
+    "category": "Institutional",
+    "featured": true,
+    "thumbnail": "macneill-reception.jpg",
+    "images": [
+      "macneill-reception.jpg",
+      "macneill-office.jpg",
+      "macneill-washroom.jpg",
+      "macneill-corridor-doors.jpg",
+      "macneill-entry-vestibule.jpg"
+    ],
+    "imageAlts": {
+      "macneill-reception.jpg": "Renovated École MacNeill reception counter with wood upper and lower cabinets",
+      "macneill-office.jpg": "Renovated administration office with new flooring, wall finishes and acoustic ceiling",
+      "macneill-washroom.jpg": "Renovated school washroom with blue partitions, double vanity sinks and grey feature wall",
+      "macneill-corridor-doors.jpg": "Corridor with new wood doors, dark steel frames and sidelight glazing",
+      "macneill-entry-vestibule.jpg": "Entry vestibule with fire alarm panel, wall heater and glazed exterior sidelight"
+    }
+  },
+  {
+    "locationName": "Frontier Collegiate",
+    "projectName": "Exterior and interior renovation",
+    "address": "Manitoba",
+    "scope": "Exterior building envelope and interior refresh completed for Frontier School Division:\n- Interior wall and ceiling refresh\n- Parapet construction\n- Door replacement\n- Vestibule renovation\n- Window flashing replacement",
+    "shortDescription": "Building envelope, parapet, door, vestibule, flashing and interior refresh for Frontier School Division.",
+    "category": "Institutional",
+    "featured": true,
+    "thumbnail": "frontier-collegiate-exterior.jpg",
+    "images": [
+      "frontier-collegiate-exterior.jpg"
+    ],
+    "imageAlts": {
+      "frontier-collegiate-exterior.jpg": "Frontier Collegiate red-brown brick exterior entrance with dark metal parapet cap and entry doors"
+    }
+  },
+  {
+    "locationName": "Frontier Collegiate",
+    "projectName": "Welding shop",
+    "address": "Manitoba",
+    "scope": "Building envelope and interior renovation of the school welding shop:\n- Building envelope wall opening addition\n- Interior shop refresh across walls, ceiling and work bays",
+    "shortDescription": "Building envelope wall opening addition and interior refresh for the Frontier Collegiate welding shop.",
+    "category": "Institutional",
+    "featured": true,
+    "thumbnail": "frontier-collegiate-welding-shop.jpg",
+    "images": [
+      "frontier-collegiate-welding-shop.jpg"
+    ],
+    "imageAlts": {
+      "frontier-collegiate-welding-shop.jpg": "Renovated welding shop interior with fume hoods, steel booths, overhead ducting and LED lighting"
+    }
+  },
+  {
+    "locationName": "Cranberry Portage",
+    "projectName": "Exterior and interior renovation",
+    "address": "Cranberry Portage, MB",
+    "scope": "Roof parapet and interior wall and ceiling renovation in Cranberry Portage:\n- Parapet construction with finished metal cap flashing\n- Interior wall and ceiling refresh",
+    "shortDescription": "Parapet construction and interior wall and ceiling refresh in Cranberry Portage.",
+    "category": "Institutional",
+    "featured": true,
+    "thumbnail": "cranberry-portage-roof-parapet.jpg",
+    "images": [
+      "cranberry-portage-roof-parapet.jpg"
+    ],
+    "imageAlts": {
+      "cranberry-portage-roof-parapet.jpg": "Finished flat roof with new brown metal parapet cap flashing and rooftop mechanical units"
+    }
+  },
+  {
+    "locationName": "KFC Pembina",
+    "projectName": "Interior refresh",
+    "address": "Winnipeg, MB",
+    "scope": "Front-of-house commercial restaurant interior refresh:\n- Floor replacement across the service counter area\n- Wall finishes and red ceramic tile\n- Ceiling refresh and counter lighting",
+    "shortDescription": "Floor, wall and ceiling interior refresh for the KFC Pembina service counter area.",
+    "category": "Commercial",
+    "featured": true,
+    "thumbnail": "kfc-pembina-counter.jpg",
+    "images": [
+      "kfc-pembina-counter.jpg"
+    ],
+    "imageAlts": {
+      "kfc-pembina-counter.jpg": "Refreshed KFC Pembina front counter with wood-plank face, red wall tile, menu boards and new flooring"
+    }
+  }
+]

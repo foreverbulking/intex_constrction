@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import { ArrowRight } from "lucide-react";
+import { asset } from "../../lib/assets";
+import type { ServiceGroup } from "../../data/site";
+
+interface Props {
+  title: string;
+  lead: string;
+  groups: ServiceGroup[];
+}
+
+const { title, lead, groups } = Astro.props;
+---
+
+<section class="py-20 sm:py-28">
+  <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+    <div class="lg:sticky lg:top-32 lg:self-start">
+      <h2 class="text-4xl leading-tight text-brand sm:text-5xl">{title}</h2>
+      <p class="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">{lead}</p>
+      <a href="/services" class="link-arrow mt-8">All services <ArrowRight size={18} aria-hidden="true" /></a>
+    </div>
+
+    <ul class="border-t border-line">
+      {
+        groups.map((group) => (
+          <li class="border-b border-line">
+            <a href={`/services#${group.id}`} class="group grid grid-cols-[5.5rem_1fr_auto] items-center gap-5 py-6 sm:grid-cols-[8rem_1fr_auto] sm:gap-8">
+              <Image
+                src={asset(`services/${group.image}`)}
+                alt=""
+                width={256}
+                height={256}
+                quality={70}
+                class:list={[
+                  "aspect-square w-full rounded-2xl object-cover transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]",
+                  group.imagePosition ?? "object-center",
+                ]}
+              />
+              <span>
+                <span class="block text-xl font-semibold tracking-tight text-brand sm:text-2xl">{group.name}</span>
+                <span class="mt-1.5 block leading-relaxed text-ink-soft">{group.summary}</span>
+                <span class="mt-2 hidden text-sm text-ink-soft sm:block">{group.services.slice(0, 3).join(" · ")}</span>
+              </span>
+              <ArrowRight size={22} aria-hidden="true" className="text-brand/40 transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,95 @@
+{
+  "name": "Intext Construction",
+  "legalName": "Intext Construction Ltd.",
+  "url": "https://www.intextconstruction.ca",
+  "tagline": "Proudly building Manitoba, together.",
+  "description": "Intext Construction Ltd. is a registered and insured Winnipeg general contractor serving Manitoba since 2017 for interior renovations, building envelope work, and commercial, institutional and residential projects.",
+  "trade": "general contractor",
+  "credentials": "registered and insured",
+  "schemaType": "GeneralContractor",
+  "phone": "(431) 999-3129",
+  "email": "admin@intextconstruction.ca",
+  "city": "Winnipeg",
+  "region": "MB",
+  "country": "CA",
+  "geo": {
+    "latitude": 49.8951,
+    "longitude": -97.1384,
+    "radiusMetres": 50000
+  },
+  "areas": [
+    "Winnipeg",
+    "Cranberry Portage",
+    "Manitoba"
+  ],
+  "hours": [
+    {
+      "label": "Every day",
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "00:00",
+      "closes": "23:59"
+    }
+  ],
+  "trust": [
+    "Registered and insured",
+    "Building since 2017",
+    "Schools, restaurants and offices",
+    "Free quotes"
+  ],
+  "brand": {
+    "brand": "#2e2b40",
+    "brandDark": "#1a1824",
+    "accent": "#b5451f",
+    "accentHover": "#933717",
+    "accent2": "#d9a441"
+  },
+  "serviceGroups": [
+    {
+      "id": "interiors",
+      "name": "Interior renovations",
+      "image": "interiors.jpg",
+      "summary": "New floors, walls and ceilings for schools, restaurants, offices and homes.",
+      "services": [
+        "Flooring replacement",
+        "Wall and ceiling renovation",
+        "Interior door replacement",
+        "Washroom renovations",
+        "Office and reception areas"
+      ]
+    },
+    {
+      "id": "envelope",
+      "name": "Building envelope and exterior",
+      "image": "envelope.jpg",
+      "summary": "Roof edges, openings and entrances that keep the Manitoba weather out.",
+      "services": [
+        "Parapet construction",
+        "Wall opening additions",
+        "Window flashing replacement",
+        "Exterior door replacement",
+        "Vestibule renovation"
+      ]
+    },
+    {
+      "id": "general-contracting",
+      "name": "General contracting",
+      "image": "general-contracting.jpg",
+      "summary": "One contractor running the whole job, from first site visit to handover.",
+      "services": [
+        "Schools and public buildings",
+        "Restaurants and shops",
+        "Offices and tenant spaces",
+        "Homes and residential renovations",
+        "Trade coordination and scheduling"
+      ]
+    }
+  ]
+}

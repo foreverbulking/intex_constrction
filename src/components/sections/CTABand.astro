@@ -1,0 +1,28 @@
+---
+import { Phone } from "lucide-react";
+import { content } from "../../data/content";
+import { site } from "../../data/site";
+
+interface Props {
+  title?: string;
+  lead?: string;
+}
+
+const { title = content.cta.title, lead = content.cta.lead } = Astro.props;
+---
+
+<section class="bg-brand text-white">
+  <div class="container-site flex flex-col gap-8 py-16 sm:py-20 lg:flex-row lg:items-end lg:justify-between">
+    <div>
+      <h2 class="text-4xl leading-tight sm:text-5xl">{title}</h2>
+      <p class="mt-4 max-w-xl text-lg leading-relaxed text-white/75">{lead}</p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a href="/contact" class="btn btn-primary min-h-14 px-8 text-base">Get a free quote</a>
+      <a href={`tel:${site.phone.tel}`} class="btn btn-ghost-light min-h-14 px-7 text-base tabular-nums">
+        <Phone size={18} aria-hidden="true" />
+        {site.phone.display}
+      </a>
+    </div>
+  </div>
+</section>
