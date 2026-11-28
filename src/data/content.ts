@@ -7,11 +7,39 @@ export const content = {
   home: {
     meta: { title: `${site.name} | ${site.city} General Contractor` },
     hero: {
-      image: "hero.jpg",
-      imageAlt: "Renovation work on a single-storey Manitoba brick building at first light",
+      image: "projects/macneill-reception.jpg",
+      eyebrow: `${site.city} General Contractor${site.foundingYear ? ` · Est. ${site.foundingYear}` : ""}`,
       title: "Building and renovating",
       highlight: "across Manitoba.",
       lead: `${site.name} is a ${site.credentials} ${site.trade}. ${since} we have renovated schools, restaurants, offices and homes, inside and out.`,
+      photos: [
+        {
+          file: "projects/macneill-corridor-doors.jpg",
+          alt: "Renovated École MacNeill corridor with new wood doors and dark steel frames",
+          badge: "INT",
+          label: "École MacNeill",
+          href: "/portfolio/ecole-macneill-interior-renovation",
+        },
+        {
+          file: "projects/frontier-collegiate-exterior.jpg",
+          alt: "Frontier Collegiate brick exterior entrance with dark metal parapet cap",
+          badge: "EXT",
+          label: "Frontier Collegiate",
+          href: "/portfolio/frontier-collegiate-exterior-and-interior-renovation",
+          position: "object-right",
+        },
+        {
+          file: "projects/kfc-pembina-counter.jpg",
+          alt: "Refreshed KFC Pembina front counter with wood face, red tile and new flooring",
+          badge: "INT",
+          label: "KFC Pembina",
+          href: "/portfolio/kfc-pembina-interior-refresh",
+        },
+      ] as [
+        { file: string; alt: string; badge: string; label: string; href: string; position?: string },
+        { file: string; alt: string; badge: string; label: string; href: string; position?: string },
+        { file: string; alt: string; badge: string; label: string; href: string; position?: string },
+      ],
     },
     services: {
       title: "What we do.",

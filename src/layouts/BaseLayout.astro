@@ -16,7 +16,8 @@ interface Props {
 
 const { title, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url);
-const ogImage = await getImage({ src: asset(content.home.hero.image), width: 1200, format: "jpg", quality: 75 });
+const ogSource = asset(content.home.hero.image);
+const ogImage = await getImage({ src: ogSource, width: Math.min(1200, ogSource.width), format: "jpg", quality: 75 });
 
 const jsonLd = {
   "@context": "https://schema.org",
