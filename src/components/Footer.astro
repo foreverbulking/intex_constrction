@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import logoWhite from "../assets/logo-white.png";
+import logoWhite from "../assets/logo-white.svg";
 import { content } from "../data/content";
 import { hoursText, site } from "../data/site";
 ---
@@ -8,7 +8,7 @@ import { hoursText, site } from "../data/site";
 <footer class="bg-brand-dark text-white/75">
   <div class="container-site grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
     <div class="max-w-xs">
-      <Image src={logoWhite} alt={site.name} height={48} class="h-11 w-auto" />
+      <Image src={logoWhite} alt={site.name} height={44} class="h-9 w-auto" />
       <p class="mt-5 leading-relaxed">{content.footer}</p>
     </div>
 
