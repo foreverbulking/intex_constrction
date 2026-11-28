@@ -40,6 +40,8 @@ export type Site = {
   city: string;
   region: string;
   country: string;
+  foundingYear?: number;
+  certificationStatus?: string;
   // Centre and radius of the service area for search engines; null leaves it out
   geo: { latitude: number; longitude: number; radiusMetres: number } | null;
   areas: string[];
@@ -71,6 +73,8 @@ export const site: Site = {
   "city": "Winnipeg",
   "region": "MB",
   "country": "CA",
+  "foundingYear": 2017,
+  "certificationStatus": "SECOR certification in process.",
   "geo": {
     "latitude": 49.8951,
     "longitude": -97.1384,

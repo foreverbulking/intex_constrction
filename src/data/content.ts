@@ -1,6 +1,8 @@
 // Every headline, lead and paragraph the pages show. Business facts come from site.ts; images are file names in src/assets.
 import { site } from "./site";
 
+const since = site.foundingYear ? `Since ${site.foundingYear}` : "For years";
+
 export const content = {
   home: {
     meta: { title: `${site.name} | ${site.city} General Contractor` },
@@ -9,7 +11,7 @@ export const content = {
       imageAlt: "Renovation work on a single-storey Manitoba brick building at first light",
       title: "Building and renovating",
       highlight: "across Manitoba.",
-      lead: `${site.name} is a ${site.credentials} ${site.trade}. Since 2017 we have renovated schools, restaurants, offices and homes, inside and out.`,
+      lead: `${site.name} is a ${site.credentials} ${site.trade}. ${since} we have renovated schools, restaurants, offices and homes, inside and out.`,
     },
     services: {
       title: "What we do.",
@@ -44,18 +46,18 @@ export const content = {
   about: {
     meta: {
       title: `About | ${site.name} — ${site.city} General Contractor`,
-      description: `Who ${site.name} is and how we work: a ${site.credentials} Manitoba ${site.trade} since 2017.`,
+      description: `Who ${site.name} is and how we work: a ${site.credentials} Manitoba ${site.trade}${site.foundingYear ? ` since ${site.foundingYear}` : ""}.`,
     },
-    heroTitle: "A Manitoba contractor since 2017.",
+    heroTitle: site.foundingYear ? `A Manitoba contractor since ${site.foundingYear}.` : "A Manitoba general contractor.",
     image: "about.jpg",
     imageAlt: "Renovated school corridor with new wood doors, dark steel frames and acoustic ceiling",
     title: "Who we are.",
     paragraphs: [
-      `${site.name} is a ${site.credentials} ${site.trade} based in ${site.city}. We have been building and renovating across Manitoba since 2017.`,
+      `${site.name} is a ${site.credentials} ${site.trade} based in ${site.city}. We have been building and renovating across Manitoba${site.foundingYear ? ` since ${site.foundingYear}` : ""}.`,
       "Our work covers school renovations, restaurant interiors, offices and homes. On most jobs we handle both the interior finishes and the building envelope.",
       "You deal with one contractor from the first site visit to the final walkthrough.",
     ],
-    credentialsNote: "SECOR certification in process.",
+    credentialsNote: site.certificationStatus ?? "",
     valuesTitle: "What we hold ourselves to.",
     values: [
       { title: "Craftsmanship", text: "Work that looks right and holds up." },
@@ -83,6 +85,13 @@ export const content = {
       title: "Tell us about the job.",
       lead: "Three quick steps. We will reply by email, or call if we need a closer look.",
     },
+    formStepOne: "What kind of work is it?",
+    talkTitle: "Rather talk?",
+  },
+  notFound: {
+    meta: { title: `Page not found | ${site.name}` },
+    title: "This page is not here.",
+    lead: "The link may be old or mistyped.",
   },
   cta: {
     title: "Got a project coming up?",

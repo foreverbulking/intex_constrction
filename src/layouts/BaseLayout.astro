@@ -48,6 +48,7 @@ const jsonLd = {
     opens: h.opens,
     closes: h.closes,
   })),
+  ...(site.foundingYear ? { foundingDate: String(site.foundingYear) } : {}),
   ...(site.social.length ? { sameAs: site.social.map((s) => s.href) } : {}),
 };
 ---

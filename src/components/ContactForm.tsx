@@ -8,6 +8,7 @@ type Props = {
   endpoint: string;
   email: string;
   phone: { display: string; tel: string };
+  stepOneHeading?: string;
 };
 
 const STEPS = ["Type of work", "Service", "Your details"];
@@ -15,7 +16,7 @@ const OTHER = "Something else";
 
 // Three-step quote request. The fields are one native form: with an endpoint it posts there, without one it
 // opens the visitor's mail app with the request filled in and shows the message to copy or resend.
-export default function ContactForm({ groups, endpoint, email, phone }: Props) {
+export default function ContactForm({ groups, endpoint, email, phone, stepOneHeading = "What kind of work is it?" }: Props) {
   const [step, setStep] = useState(0);
   const [groupId, setGroupId] = useState("");
   const [service, setService] = useState("");
@@ -125,7 +126,7 @@ export default function ContactForm({ groups, endpoint, email, phone }: Props) {
       <fieldset hidden={step !== 0}>
         <legend className="contents">
           <h2 ref={step === 0 ? headingRef : undefined} tabIndex={-1} className="text-2xl font-semibold text-brand outline-none sm:text-3xl">
-            What kind of property is it?
+            {stepOneHeading}
           </h2>
         </legend>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
