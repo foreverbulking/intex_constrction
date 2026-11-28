@@ -6,23 +6,36 @@ type Group = { id: string; name: string; summary: string; services: string[] };
 type Props = {
   groups: Group[];
   endpoint: string;
+  turnstileSiteKey: string;
   email: string;
   phone: { display: string; tel: string };
   stepOneHeading?: string;
 };
 
+type Turnstile = { render(element: HTMLElement, options: { sitekey: string }): string };
+declare global {
+  interface Window {
+    turnstile?: Turnstile;
+  }
+}
+
 const STEPS = ["Type of work", "Service", "Your details"];
 const OTHER = "Something else";
 
-// Three-step quote request. The fields are one native form: with an endpoint it posts there, without one it
-// opens the visitor's mail app with the request filled in and shows the message to copy or resend.
-export default function ContactForm({ groups, endpoint, email, phone, stepOneHeading = "What kind of work is it?" }: Props) {
+// Three-step quote request. With an endpoint it posts there (with a Turnstile token when a site key is set) and falls
+// back to the visitor's mail app if that fails; without one it opens the mail app with the request filled in and shows
+// the message to copy or resend.
+export default function ContactForm({ groups, endpoint, turnstileSiteKey, email, phone, stepOneHeading = "What kind of work is it?" }: Props) {
   const [step, setStep] = useState(0);
   const [groupId, setGroupId] = useState("");
   const [service, setService] = useState("");
   const [message, setMessage] = useState<{ subject: string; body: string; href: string } | null>(null);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const turnstileRef = useRef<HTMLDivElement>(null);
+  const turnstileRendered = useRef(false);
   const firstRender = useRef(true);
   const group = groups.find((g) => g.id === groupId);
 
@@ -42,17 +55,25 @@ export default function ContactForm({ groups, endpoint, email, phone, stepOneHea
       return;
     }
     headingRef.current?.focus();
-  }, [step, message]);
+  }, [step, message, sent]);
+
+  // The Turnstile check starts when the details step first opens, so it is usually done before the visitor submits
+  useEffect(() => {
+    if (step !== 2 || !endpoint || !turnstileSiteKey || turnstileRendered.current) return;
+    turnstileRendered.current = true;
+    loadTurnstile().then(
+      (turnstile) => turnstileRef.current && turnstile.render(turnstileRef.current, { sitekey: turnstileSiteKey }),
+      () => {},
+    );
+  }, [step, endpoint, turnstileSiteKey]);
 
   // A mouse or touch pick advances straight away; keyboard users move with arrows and confirm with Continue
   const advanceOnPointer = (event: MouseEvent, next: number) => {
     if (event.detail > 0) setStep(next);
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    if (endpoint) return;
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
+  // The request as an email the visitor can send themselves
+  const compose = (data: FormData) => {
     const subject = `Quote request: ${data.get("service")}`;
     const body = [
       `Type of work: ${group?.name ?? ""}`,
@@ -65,10 +86,42 @@ export default function ContactForm({ groups, endpoint, email, phone, stepOneHea
       "",
       String(data.get("message") || ""),
     ].join("\n");
-    const composed = { subject, body, href: `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
-    setMessage(composed);
-    window.location.href = composed.href;
+    return { subject, body, href: `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
   };
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    if (!endpoint) {
+      const composed = compose(data);
+      setMessage(composed);
+      window.location.href = composed.href;
+      return;
+    }
+    setSending(true);
+    const response = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } }).catch(() => null);
+    const result = response && ((await response.json().catch(() => null)) as { ok?: boolean } | null);
+    setSending(false);
+    if (result?.ok) setSent(true);
+    else setMessage(compose(data));
+  };
+
+  if (sent) {
+    return (
+      <div className="py-2">
+        <h2 ref={headingRef} tabIndex={-1} className="text-3xl font-semibold text-brand outline-none">
+          Request sent.
+        </h2>
+        <p className="mt-3 max-w-lg text-lg leading-relaxed text-ink-soft">
+          Thanks. We will reply to the email address you gave, or call{" "}
+          <a href={`tel:${phone.tel}`} className="font-semibold text-brand underline tabular-nums">
+            {phone.display}
+          </a>{" "}
+          if it is urgent.
+        </p>
+      </div>
+    );
+  }
 
   // Without an endpoint nothing is sent from the page, so show the message for the visitor to send themselves
   if (message) {
@@ -76,10 +129,10 @@ export default function ContactForm({ groups, endpoint, email, phone, stepOneHea
     return (
       <div className="py-2">
         <h2 ref={headingRef} tabIndex={-1} className="text-3xl font-semibold text-brand outline-none">
-          Send your request by email.
+          {endpoint ? "Your request was not sent." : "Send your request by email."}
         </h2>
         <p className="mt-3 max-w-lg text-lg leading-relaxed text-ink-soft">
-          Your email app should open with this message. If it did not, copy it and send it to{" "}
+          {endpoint ? "Something went wrong on our side. Copy this message and send it to " : "Your email app should open with this message. If it did not, copy it and send it to "}
           <a href={`mailto:${email}`} className="font-semibold break-all text-brand underline">
             {email}
           </a>
@@ -113,6 +166,13 @@ export default function ContactForm({ groups, endpoint, email, phone, stepOneHea
 
   return (
     <form method="POST" action={endpoint || undefined} onSubmit={submit}>
+      {/* Hidden from people; bots that fill it are dropped by the form endpoint */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label>
+          Website
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <ol className="mb-10 grid grid-cols-3 gap-3">
         {STEPS.map((label, index) => (
           <li key={label} aria-current={index === step ? "step" : undefined}>
@@ -199,10 +259,11 @@ export default function ContactForm({ groups, endpoint, email, phone, stepOneHea
             <textarea id="message" name="message" rows={4} className="field resize-y" />
           </div>
         </div>
+        {endpoint && turnstileSiteKey && <div ref={turnstileRef} className="mt-6 min-h-[65px]" />}
         <div className="mt-8 flex items-center justify-between">
           <BackButton onClick={() => setStep(1)} />
-          <button type="submit" className="btn btn-primary min-h-14 px-8 text-base">
-            Send request
+          <button type="submit" className="btn btn-primary min-h-14 px-8 text-base" disabled={sending}>
+            {sending ? "Sending…" : "Send request"}
           </button>
         </div>
       </fieldset>
@@ -239,4 +300,17 @@ function BackButton({ onClick }: { onClick: () => void }) {
       <ArrowLeft size={16} aria-hidden="true" /> Back
     </button>
   );
+}
+
+let turnstileScript: Promise<Turnstile> | undefined;
+
+function loadTurnstile(): Promise<Turnstile> {
+  turnstileScript ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error("Turnstile did not load")));
+    script.onerror = reject;
+    document.head.append(script);
+  });
+  return turnstileScript;
 }
