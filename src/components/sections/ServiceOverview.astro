@@ -13,19 +13,19 @@ interface Props {
 const { title, lead, groups } = Astro.props;
 ---
 
-<section class="py-20 sm:py-28">
-  <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+<section class="py-14 sm:py-28">
+  <div class="container-site grid gap-8 sm:gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
     <div class="lg:sticky lg:top-32 lg:self-start">
       <h2 class="text-4xl leading-tight text-brand sm:text-5xl">{title}</h2>
-      <p class="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">{lead}</p>
-      <a href="/services" class="link-arrow mt-8">All services <ArrowRight size={18} aria-hidden="true" /></a>
+      <p class="mt-5 max-w-md max-sm:hidden text-lg leading-relaxed text-ink-soft">{lead}</p>
+      <a href="/services" class="link-arrow mt-4 sm:mt-8">All services <ArrowRight size={18} aria-hidden="true" /></a>
     </div>
 
     <ul class="border-t border-line">
       {
         groups.map((group) => (
           <li class="border-b border-line">
-            <a href={`/services#${group.id}`} class="group grid grid-cols-[5.5rem_1fr_auto] items-center gap-5 py-6 sm:grid-cols-[8rem_1fr_auto] sm:gap-8">
+            <a href={`/services#${group.id}`} class="group grid grid-cols-[4.5rem_1fr_auto] items-center gap-5 py-4 sm:py-6 sm:grid-cols-[8rem_1fr_auto] sm:gap-8">
               <Image
                 src={asset(`services/${group.image}`)}
                 alt=""
