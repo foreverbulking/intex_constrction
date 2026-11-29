@@ -25,14 +25,14 @@ const hours = site.hours[0];
     sizes="100vw"
     loading="eager"
     fetchpriority="high"
-    class="aspect-[16/10] w-full object-cover object-[70%_center] lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto lg:h-full"
+    class="aspect-[16/10] w-full object-cover object-[70%_center] xl:absolute xl:inset-y-0 xl:right-0 xl:left-[40%] xl:-z-10 xl:aspect-auto xl:h-full xl:w-auto"
   />
-  <div class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-brand-dark via-brand-dark/85 via-65% to-brand-dark/0 lg:block" aria-hidden="true"></div>
-  <div class="absolute inset-x-0 top-0 hidden h-[calc(100vw*10/16)] bg-gradient-to-b from-transparent from-55% to-brand-dark max-lg:block" aria-hidden="true"></div>
+  <div class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-brand-dark from-40% via-brand-dark/60 via-50% to-brand-dark/0 to-65% xl:block" aria-hidden="true"></div>
+  <div class="absolute inset-x-0 top-0 hidden h-[calc(100vw*10/16)] bg-gradient-to-b from-transparent from-55% to-brand-dark max-xl:block" aria-hidden="true"></div>
 
-  <div class="container-site relative -mt-10 pb-14 sm:pb-16 lg:mt-0 lg:flex lg:min-h-[min(46rem,calc(100dvh-5rem))] lg:items-center lg:py-24">
+  <div class="container-site relative -mt-10 pb-14 sm:pb-16 xl:mt-0 xl:flex xl:min-h-[min(46rem,calc(100dvh-5rem))] xl:items-center xl:py-24">
     <div class="rise max-w-2xl">
-      <h1 class="text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem]">
+      <h1 class="text-[2.6rem] leading-[1.02] sm:text-6xl xl:text-[4.6rem]">
         {title}
         {highlight && <span class="text-accent-2"> {highlight}</span>}
       </h1>
