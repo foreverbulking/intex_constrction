@@ -1,13 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/sections/PageHero.astro";
+import { services as serviceSchema } from "../lib/schema";
 import ServiceDetail from "../components/sections/ServiceDetail.astro";
 import CTABand from "../components/sections/CTABand.astro";
 import { content } from "../data/content";
 import { site } from "../data/site";
 ---
 
-<BaseLayout title={content.services.meta.title} description={content.services.meta.description}>
+<BaseLayout title={content.services.meta.title} description={content.services.meta.description} schema={serviceSchema}>
   <PageHero title={content.services.hero.title} lead={content.services.hero.lead}>
     <nav aria-label="Service groups" class="mt-10 flex flex-wrap gap-2">
       {

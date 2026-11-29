@@ -28,7 +28,12 @@ const dates = projectDates(project);
 const more = projects.filter((p) => p !== project).slice(0, 3);
 ---
 
-<BaseLayout title={`${project.locationName}: ${project.projectName} | ${site.name}`} description={project.shortDescription}>
+<BaseLayout
+  title={`${project.locationName}: ${project.projectName} | ${site.name}`}
+  description={project.shortDescription}
+  image={thumb}
+  crumb={project.locationName}
+>
   <section class="bg-brand-dark pb-40 text-white sm:pb-56">
     <div class="container-site pt-10 sm:pt-14">
       <a href="/portfolio" class="inline-flex items-center gap-2 text-white/70 hover:text-white">
