@@ -1,7 +1,7 @@
 // Screenshots every page in the sitemap (and the 404) at desktop + mobile, records transferred bytes, LCP element,
-// layout shift, horizontal overflow and image load state. Run against `npx astro preview --port 4399`.
-//   OUT=shots BASE=http://localhost:4399 node scripts/shots.cjs
-// Needs Playwright: npm i --no-save playwright && npx playwright install chromium (or set PLAYWRIGHT_MODULE / CHROME_PATH).
+// layout shift, horizontal overflow and image load state. Run against `bunx astro preview --port 4399`.
+//   OUT=shots BASE=http://localhost:4399 bun scripts/shots.cjs
+// Needs Playwright: bun add --no-save playwright && bunx playwright install chromium (or set PLAYWRIGHT_MODULE / CHROME_PATH).
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const fs = require("fs");
 const OUT = process.env.OUT || "shots";

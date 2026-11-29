@@ -1,7 +1,8 @@
-// Walks the 3-step quote form on a 390px touch viewport and captures the mailto link without sending anything, checks the
+// Walks the 3-step quote form on a 390px touch viewport and captures the mailto link without sending anything (every request to a
+// host other than BASE, including the quote endpoint and Turnstile, is aborted), checks the
 // mobile menu, and reports horizontal overflow at 390/360/320px on every page in the sitemap.
-//   OUT=shots BASE=http://localhost:4399 node scripts/form.cjs
-// Needs Playwright: npm i --no-save playwright && npx playwright install chromium (or set PLAYWRIGHT_MODULE / CHROME_PATH).
+//   OUT=shots BASE=http://localhost:4399 bun scripts/form.cjs
+// Needs Playwright: bun add --no-save playwright && bunx playwright install chromium (or set PLAYWRIGHT_MODULE / CHROME_PATH).
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const fs = require("fs");
 const OUT = process.env.OUT || "shots";
@@ -11,6 +12,7 @@ const BASE = process.env.BASE || "http://localhost:4399";
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await context.route((url) => url.origin !== new URL(BASE).origin, (route) => route.abort());
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
