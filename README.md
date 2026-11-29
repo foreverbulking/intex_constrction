@@ -14,3 +14,5 @@ Where things live:
 - `src/data/projects.json`: completed Manitoba projects and accurate per-photo alt descriptions.
 - `src/assets/`: optimized photos (`hero.jpg`, `about.jpg`, `logo.png`, `logo-white.png`, `services/`, `projects/`).
 - `src/styles/global.css`: brand colour tokens (`brand`, `brand-dark`, `accent`, `accent-hover`, `accent-2`) in `@theme`.
+- `scripts/`: `check-seo.mjs` (`bun run seo`, run after `bun run build`), `indexnow.mjs` (`bun run indexnow`, submits pages after a deploy), and the Playwright checks `shots.cjs` and `form.cjs`.
+- SEO and AI-search: JSON-LD, robots.txt, sitemap, llms.txt and the IndexNow key file are generated from `site.ts`.

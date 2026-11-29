@@ -12,7 +12,9 @@
     "astro": "astro",
     "deploy": "astro build && bun scripts/deploy.mjs",
     "shots": "bun scripts/shots.cjs",
-    "form": "bun scripts/form.cjs"
+    "form": "bun scripts/form.cjs",
+    "seo": "bun scripts/check-seo.mjs",
+    "indexnow": "bun scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.2",
