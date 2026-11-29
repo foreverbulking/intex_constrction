@@ -1,4 +1,6 @@
 ---
+import { FilePenLine, HardHat, KeyRound, Ruler } from "lucide-react";
+
 export interface ProcessStep {
   title: string;
   text: string;
@@ -11,6 +13,7 @@ interface Props {
 }
 
 const { title, lead, steps } = Astro.props;
+const icons = [Ruler, FilePenLine, HardHat, KeyRound];
 ---
 
 <section class="bg-brand py-20 text-white sm:py-28">
@@ -20,17 +23,29 @@ const { title, lead, steps } = Astro.props;
       {lead && <p class="mt-5 text-lg leading-relaxed text-white/75">{lead}</p>}
     </div>
 
-    <ol class="mt-14 grid gap-5 border-t sm:gap-10 border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+    <ol class="mt-14 grid gap-10 border-t border-white/15 pt-12 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-14 lg:grid-cols-4 lg:gap-8">
       {
-        steps.map((step, index) => (
-          <li class="max-sm:flex max-sm:items-baseline max-sm:gap-4">
-            <span class="font-semibold text-2xl tracking-tight text-accent-2 tabular-nums">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h3 class="mt-4 text-xl max-sm:mt-0 font-semibold tracking-tight text-white">{step.title}</h3>
-            <p class="mt-2.5 leading-relaxed max-sm:hidden text-white/75">{step.text}</p>
-          </li>
-        ))
+        steps.map((step, index) => {
+          const Icon = icons[index];
+          return (
+            <li class="relative max-sm:pl-20">
+              {index < steps.length - 1 && (
+                <span
+                  class="absolute hidden border-dashed border-accent-2/45 max-sm:top-16 max-sm:-bottom-6 max-sm:left-[27px] max-sm:block max-sm:border-l-2 lg:top-[27px] lg:-right-6 lg:left-[4.5rem] lg:block lg:border-t-2"
+                  aria-hidden="true"
+                />
+              )}
+              <span class="flex size-14 items-center justify-center rounded-full bg-brand-dark text-accent-2 ring-1 ring-white/15 max-sm:absolute max-sm:top-0 max-sm:left-0">
+                <Icon size={24} strokeWidth={1.75} aria-hidden="true" />
+              </span>
+              <p class="mt-6 text-sm font-semibold tracking-[0.2em] text-accent-2 tabular-nums max-sm:mt-0">
+                STEP {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 class="mt-2 text-xl font-semibold tracking-tight text-white">{step.title}</h3>
+              <p class="mt-2.5 leading-relaxed text-white/75">{step.text}</p>
+            </li>
+          );
+        })
       }
     </ol>
   </div>
