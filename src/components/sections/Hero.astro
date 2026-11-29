@@ -1,130 +1,54 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import { Clock, Phone } from "lucide-react";
-import { asset } from "../../lib/assets";
 import { hoursText, site } from "../../data/site";
 
-export interface HeroPhoto {
-  file: string;
-  alt: string;
-  badge: string;
-  label: string;
-  href: string;
-  position?: string;
-}
-
 interface Props {
-  eyebrow?: string;
+  image: ImageMetadata;
+  imageAlt: string;
   title: string;
   highlight?: string;
   lead: string;
-  photos: [HeroPhoto, HeroPhoto, HeroPhoto];
 }
 
-const { eyebrow, title, highlight, lead, photos } = Astro.props;
-const [tall, topRight, bottomRight] = photos;
+const { image, imageAlt, title, highlight, lead } = Astro.props;
 const hours = site.hours[0];
-const photoMeta = (file: string) => asset(file);
-const widthsFor = (file: string) => {
-  const w = photoMeta(file).width;
-  return w >= 640 ? [320, 480, 640] : [320, w];
-};
 ---
 
-<section class="relative overflow-hidden bg-paper py-12 sm:py-16 lg:py-20">
-  <div class="container-site grid items-center gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
+<section class="relative isolate overflow-hidden bg-brand-dark text-white">
+  <Picture
+    src={image}
+    alt={imageAlt}
+    formats={["avif", "webp"]}
+    widths={[640, 960, 1376]} quality={70}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="aspect-[16/10] w-full object-cover object-[70%_center] lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto lg:h-full"
+  />
+  <div class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-brand-dark via-brand-dark/85 via-65% to-brand-dark/0 lg:block" aria-hidden="true"></div>
+  <div class="absolute inset-x-0 top-0 hidden h-[calc(100vw*10/16)] bg-gradient-to-b from-transparent from-55% to-brand-dark max-lg:block" aria-hidden="true"></div>
+
+  <div class="container-site relative -mt-10 pb-14 sm:pb-16 lg:mt-0 lg:flex lg:min-h-[min(46rem,calc(100dvh-5rem))] lg:items-center lg:py-24">
     <div class="rise max-w-2xl">
-      {eyebrow && <p class="text-xs font-semibold tracking-[0.14em] text-accent uppercase">{eyebrow}</p>}
-      <h1 class="mt-3 text-[2.5rem] leading-[1.02] text-brand sm:text-6xl lg:text-[4.15rem]">
+      <h1 class="text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem]">
         {title}
-        {highlight && <span class="text-accent"> {highlight}</span>}
+        {highlight && <span class="text-accent-2"> {highlight}</span>}
       </h1>
-      <p class="mt-6 max-w-[34rem] max-sm:hidden text-lg leading-relaxed text-ink-soft sm:text-xl">{lead}</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-white/80 sm:text-xl">{lead}</p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
         <a href="/contact" class="btn btn-primary min-h-14 px-8 text-base">Get a free quote</a>
-        <a href={`tel:${site.phone.tel}`} class="btn btn-ghost-dark min-h-14 px-7 text-base tabular-nums">
+        <a href={`tel:${site.phone.tel}`} class="btn btn-ghost-light min-h-14 px-7 text-base tabular-nums">
           <Phone size={18} aria-hidden="true" />
           {site.phone.display}
         </a>
       </div>
-      {
-        hours && (
-          <p class="mt-7 flex items-center max-sm:hidden gap-2 text-sm text-ink-soft">
-            <Clock size={16} aria-hidden="true" className="shrink-0 text-accent" />
-            {hours.label}, {hoursText(hours)} · Serving {site.areas[0]} and area
-          </p>
-        )
-      }
-      <span class="wire mt-8 w-28 max-sm:hidden text-line-strong" aria-hidden="true"></span>
-    </div>
-
-    <div class="grid grid-cols-2 gap-3 max-lg:order-first sm:gap-4">
-      <a
-        href={tall.href}
-        class="group relative row-span-2 block overflow-hidden rounded-2xl border border-line bg-paper-200 aspect-[3/4] sm:aspect-auto sm:h-full"
-      >
-        <Image
-          src={photoMeta(tall.file)}
-          alt={tall.alt}
-          widths={widthsFor(tall.file)}
-          quality={72}
-          sizes="(min-width: 1024px) 22vw, 48vw"
-          loading="eager"
-          fetchpriority="high"
-          class:list={[
-            "h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]",
-            tall.position ?? "object-center",
-          ]}
-        />
-        <span class="absolute bottom-3 left-3 inline-flex max-sm:hidden max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full bg-brand-dark/90 px-3 py-1 text-xs font-semibold text-white">
-          <span class="text-accent-2">{tall.badge}</span>
-          <span class="truncate">{tall.label}</span>
-        </span>
-      </a>
-
-      <a
-        href={topRight.href}
-        class="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-paper-200"
-      >
-        <Image
-          src={photoMeta(topRight.file)}
-          alt={topRight.alt}
-          widths={widthsFor(topRight.file)}
-          quality={72}
-          sizes="(min-width: 1024px) 22vw, 48vw"
-          loading="eager"
-          class:list={[
-            "h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]",
-            topRight.position ?? "object-center",
-          ]}
-        />
-        <span class="absolute bottom-3 left-3 inline-flex max-sm:hidden max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full bg-brand-dark/90 px-3 py-1 text-xs font-semibold text-white">
-          <span class="text-accent-2">{topRight.badge}</span>
-          <span class="truncate">{topRight.label}</span>
-        </span>
-      </a>
-
-      <a
-        href={bottomRight.href}
-        class="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-paper-200"
-      >
-        <Image
-          src={photoMeta(bottomRight.file)}
-          alt={bottomRight.alt}
-          widths={widthsFor(bottomRight.file)}
-          quality={72}
-          sizes="(min-width: 1024px) 22vw, 48vw"
-          loading="eager"
-          class:list={[
-            "h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]",
-            bottomRight.position ?? "object-center",
-          ]}
-        />
-        <span class="absolute bottom-3 left-3 inline-flex max-sm:hidden max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full bg-brand-dark/90 px-3 py-1 text-xs font-semibold text-white">
-          <span class="text-accent-2">{bottomRight.badge}</span>
-          <span class="truncate">{bottomRight.label}</span>
-        </span>
-      </a>
+      <p class="mt-8 flex items-center gap-2 text-sm text-white/70">
+        <Clock size={16} aria-hidden="true" />
+        {hours.label}, {hoursText(hours)} · Serving {site.areas[0]} and area
+      </p>
+      <span class="wire mt-10 w-32 text-accent-2/70" aria-hidden="true"></span>
     </div>
   </div>
 </section>

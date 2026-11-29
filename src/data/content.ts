@@ -7,7 +7,8 @@ export const content = {
   home: {
     meta: { title: `${site.name} | ${site.city} General Contractor` },
     hero: {
-      image: "projects/macneill-reception.jpg",
+      image: "hero.jpg",
+      imageAlt: "Renovation work on a single-storey Manitoba brick building at first light",
       eyebrow: `${site.city} General Contractor`,
       title: "Building and renovating",
       highlight: "across Manitoba.",

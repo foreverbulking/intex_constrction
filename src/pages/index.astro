@@ -10,13 +10,14 @@ import { ArrowRight } from "lucide-react";
 import { content } from "../data/content";
 import { site } from "../data/site";
 import { projects } from "../lib/projects";
+import { asset } from "../lib/assets";
 
 const { hero, services, process } = content.home;
 const featured = projects.filter((p) => p.featured).slice(0, 6);
 ---
 
 <BaseLayout title={content.home.meta.title}>
-  <Hero eyebrow={hero.eyebrow} title={hero.title} highlight={hero.highlight} lead={hero.lead} photos={hero.photos} />
+  <Hero image={asset(hero.image)} imageAlt={hero.imageAlt} title={hero.title} highlight={hero.highlight} lead={hero.lead} />
   <TrustBar />
   <ServiceOverview title={services.title} lead={services.lead} groups={site.serviceGroups} />
   <ProcessBand title={process.title} lead={process.lead} steps={process.steps} />
