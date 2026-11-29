@@ -3,9 +3,9 @@
 Static marketing site for Intext Construction Ltd. (Winnipeg, MB), built on the Lumiq trade-site engine (Astro 6, Tailwind 4, self-hosted Geist font, one React island for the quote form).
 
 ```sh
-npm ci
-npm run dev      # http://localhost:4321
-npm run build    # static output in dist/
+bun install --frozen-lockfile
+bun run dev      # http://localhost:4321
+bun run build    # static output in dist/
 ```
 
 Where things live:
