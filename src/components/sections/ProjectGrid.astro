@@ -6,17 +6,24 @@ interface Props {
   projects: Project[];
   // Load the first card straight away when the grid is the first thing on the page; more eager cards compete with it on phones
   priority?: boolean;
+  // Phones get one sideways-scrolling row instead of a stacked column
+  swipe?: boolean;
 }
 
-const { projects, priority = false } = Astro.props;
+const { projects, priority = false, swipe = false } = Astro.props;
 ---
 
-<ul class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+<ul
+  class:list={[
+    "grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3",
+    swipe && "max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:scroll-px-5 max-sm:px-5 max-sm:pb-2",
+  ]}
+>
   {
     projects.map((project, index) => {
       const slug = projectSlug(project);
       return (
-        <li>
+        <li class:list={[swipe && "max-sm:w-[78%] max-sm:shrink-0 max-sm:snap-start"]}>
           <a href={`/portfolio/${slug}`} class="group block">
             <div class="overflow-hidden rounded-2xl bg-paper-200">
               <Image

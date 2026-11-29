@@ -39,7 +39,7 @@ const widthsFor = (file: string) => {
         {title}
         {highlight && <span class="text-accent"> {highlight}</span>}
       </h1>
-      <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink-soft sm:text-xl">{lead}</p>
+      <p class="mt-6 max-w-[34rem] max-sm:hidden text-lg leading-relaxed text-ink-soft sm:text-xl">{lead}</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
         <a href="/contact" class="btn btn-primary min-h-14 px-8 text-base">Get a free quote</a>
         <a href={`tel:${site.phone.tel}`} class="btn btn-ghost-dark min-h-14 px-7 text-base tabular-nums">
@@ -49,16 +49,16 @@ const widthsFor = (file: string) => {
       </div>
       {
         hours && (
-          <p class="mt-7 flex items-center gap-2 text-sm text-ink-soft">
+          <p class="mt-7 flex items-center max-sm:hidden gap-2 text-sm text-ink-soft">
             <Clock size={16} aria-hidden="true" className="shrink-0 text-accent" />
             {hours.label}, {hoursText(hours)} · Serving {site.areas[0]} and area
           </p>
         )
       }
-      <span class="wire mt-8 w-28 text-line-strong" aria-hidden="true"></span>
+      <span class="wire mt-8 w-28 max-sm:hidden text-line-strong" aria-hidden="true"></span>
     </div>
 
-    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+    <div class="grid grid-cols-2 gap-3 max-lg:order-first sm:gap-4">
       <a
         href={tall.href}
         class="group relative row-span-2 block overflow-hidden rounded-2xl border border-line bg-paper-200 aspect-[3/4] sm:aspect-auto sm:h-full"
